@@ -114,3 +114,5 @@ task-app-frontend/
 
 
 
+npm install tailwindcss @tailwindcss/vite
+npm install daisyui@latest
