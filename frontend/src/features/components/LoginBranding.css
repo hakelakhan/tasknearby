@@ -58,20 +58,34 @@
   margin: 0 0 12px;
 }
 
-.branding-content p {
-  font-size: 19px;
-  color: #555b83;
-  margin: 0;
+.branding-content {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+  margin-top: 12vh;          /* was 18vh: keeps the text in the clean top area */
+  padding: 0 30px;
 }
 
 .branding-illustration {
   position: absolute;
-  inset: 0;                    /* fill the whole panel so it sits behind the text */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;               /* the photo only fills the lower 60% */
   z-index: 1;
 
   background-repeat: no-repeat;
-  background-size: cover;      /* fills the panel; use "contain" to avoid cropping */
-  background-position: center bottom;
+  background-size: cover;
+  background-position: center 25%;   /* keeps the man's face in view */
+
+  /* fade the top edge into the panel's gradient */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 35%);
 }
 /* Responsive layout */
 @media (max-width: 768px) {
