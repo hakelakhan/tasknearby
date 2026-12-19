@@ -1,4 +1,9 @@
 :root {
+  --color-primary: #2ba720;        /* brand purple */
+  --color-primary-dark: #b0d3b6;   /* hover / pressed states */
+  --color-primary-soft: rgba(91, 61, 245, 0.15);  /* focus rings, tints */
+  --color-heading: #292d66;        /* navy for headings */
+  --color-text-muted: #555b83;     /* tagline, secondary text */
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;

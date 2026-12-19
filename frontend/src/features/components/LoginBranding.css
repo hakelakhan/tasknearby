@@ -24,15 +24,6 @@
   left: 40px;
   z-index: 2;
 }
-
-.branding-app-name {
-  font-size: 18px;
-  font-weight: 600;
-  color: #30346b;
-  letter-spacing: 0.5px;
-}
-
-/* Center content */
 .branding-content {
   position: relative;
   z-index: 2;
@@ -40,35 +31,40 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 16px;               /* even space between pin, title and tagline */
 
   text-align: center;
-  margin-top: 18vh;
+  margin-top: 12vh;
   padding: 0 30px;
 }
 
 .location-icon {
-  font-size: 76px;
-  margin-bottom: 12px;
+  font-size: 72px;
+  line-height: 1;          /* removes the extra invisible space around the emoji */
+  margin: 0;
 }
 
 .branding-content h1 {
   font-size: 44px;
   font-weight: 800;
-  color: #292d66;
-  margin: 0 0 12px;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  margin: 0;               /* spacing now comes from gap, not margins */
+  color: var(--color-primary);
 }
 
-.branding-content {
-  position: relative;
-  z-index: 2;
+.branding-content p {
+  font-size: 19px;
+  letter-spacing: 1px;     /* airy tagline */
+  margin: 0;
+  color: var(--color-text-muted);
+}
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  text-align: center;
-  margin-top: 12vh;          /* was 18vh: keeps the text in the clean top area */
-  padding: 0 30px;
+.branding-app-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-heading);
+  letter-spacing: 0.5px;
 }
 
 .branding-illustration {
