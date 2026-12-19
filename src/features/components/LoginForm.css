@@ -1,0 +1,23 @@
+.login-form-container {
+  width: 50%;
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px;
+  box-sizing: border-box;
+
+  background-color: #ffffff;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .login-form-container {
+    width: 100%;
+    min-height: auto;
+    padding: 30px 20px;
+  }
+}

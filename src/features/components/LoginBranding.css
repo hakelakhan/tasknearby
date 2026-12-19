@@ -1,0 +1,98 @@
+
+.login-branding {
+  position: relative;
+  width: 50%;
+  min-height: 100vh;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background:linear-gradient(
+    145deg,
+    #e9e8ff 0%,
+    #d9e5ff 55%,
+    #c8dcff 100%
+  );
+}
+
+/* Top app name */
+.branding-header {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  z-index: 2;
+}
+
+.branding-app-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #30346b;
+  letter-spacing: 0.5px;
+}
+
+/* Center content */
+.branding-content {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+  margin-top: 18vh;
+  padding: 0 30px;
+}
+
+.location-icon {
+  font-size: 76px;
+  margin-bottom: 12px;
+}
+
+.branding-content h1 {
+  font-size: 44px;
+  font-weight: 800;
+  color: #292d66;
+  margin: 0 0 12px;
+}
+
+.branding-content p {
+  font-size: 19px;
+  color: #555b83;
+  margin: 0;
+}
+
+.branding-illustration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 48%;
+    object-fit: contain;
+    object-position: center top;
+
+    z-index: 1;
+  }
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .login-branding {
+    width: 100%;
+    min-height: 480px;
+  }
+
+  .branding-content {
+    margin-top: 110px;
+  }
+
+  .branding-content h1 {
+    font-size: 34px;
+  }
+  .branding-illustration {
+    
+  }
+
+}
