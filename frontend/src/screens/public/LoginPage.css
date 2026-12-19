@@ -5,7 +5,7 @@
 }
 
 @media (max-width: 768px) {
-  .login-page {
+  .login-page-container {
     flex-direction: column;
   }
 }

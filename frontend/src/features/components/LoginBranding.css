@@ -65,18 +65,14 @@
 }
 
 .branding-illustration {
-    position: absolute;
-    bottom: 0;
-    left: 0;
+  position: absolute;
+  inset: 0;                    /* fill the whole panel so it sits behind the text */
+  z-index: 1;
 
-    width: 100%;
-    height: 48%;
-    object-fit: contain;
-    object-position: center top;
-
-    z-index: 1;
-  }
-
+  background-repeat: no-repeat;
+  background-size: cover;      /* fills the panel; use "contain" to avoid cropping */
+  background-position: center bottom;
+}
 /* Responsive layout */
 @media (max-width: 768px) {
   .login-branding {
@@ -91,9 +87,4 @@
   .branding-content h1 {
     font-size: 34px;
   }
-  .branding-illustration {
-    font-size: 34px;
-
-  }
-
 }

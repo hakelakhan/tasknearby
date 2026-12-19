@@ -1,23 +1,101 @@
 .login-form-container {
   width: 50%;
   min-height: 100vh;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
   padding: 40px;
   box-sizing: border-box;
-
   background-color: #ffffff;
 }
 
-/* Responsive layout */
+/* The form: a column that never gets wider than 380px */
+.login-form {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-heading { text-align: center; margin-bottom: 12px; }
+.login-heading h1 {            /* overrides the global h1 (56px) from index.css */
+  font-size: 28px;
+  letter-spacing: normal;
+  margin: 0 0 6px;
+  color: #1f2250;
+}
+.login-heading p { font-size: 14px; color: #6b7280; }
+
+/* Inputs */
+.login-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #111827;
+  background: #fff;            /* keeps it light even if the OS is in dark mode */
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+.login-input:focus {
+  outline: none;
+  border-color: #5b3df5;
+  box-shadow: 0 0 0 3px rgba(91, 61, 245, 0.15);
+}
+
+/* Password field with the eye button inside it */
+.password-wrapper { position: relative; }
+.password-wrapper .login-input { padding-right: 44px; }
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-primary { background: #5b3df5; color: #fff; border: none; }
+.btn-primary:hover { background: #4a2fd9; }
+.btn-outline { background: #fff; color: #374151; border: 1px solid #e5e7eb; }
+.btn-outline:hover { background: #f9fafb; }
+.google-icon { font-weight: 700; color: #4285f4; }
+
+/* "—— OR ——" divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e5e7eb;
+}
+
+.login-tail { margin-top: 28px; font-size: 13px; color: #6b7280; }
+
 @media (max-width: 768px) {
-  .login-form-container {
-    width: 100%;
-    min-height: auto;
-    padding: 30px 20px;
-  }
+  .login-form-container { width: 100%; min-height: auto; padding: 30px 20px; }
 }
