@@ -338,6 +338,24 @@
       "completedAt": null,
       "cancelledAt": null,
       "cancelReason": null
+    },
+    {
+      "type": "Shopping",
+      "title": "Avv",
+      "description": "sddf",
+      "reward": 343,
+      "pickup": {
+        "lat": 18.398212666998237,
+        "lng": 76.56014250793457,
+        "label": "Pinned location (18.39821, 76.56014)"
+      },
+      "drop": {
+        "lat": 18.414174858357516,
+        "lng": 76.55121611633301,
+        "label": "Pinned location (18.41417, 76.55122)"
+      },
+      "id": "cJK1NdUcE1c"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
