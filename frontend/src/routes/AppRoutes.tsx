@@ -1,5 +1,5 @@
 
-import { Routes, Route } from "react-router";
+import { Navigate, Routes, Route } from "react-router";
 import LoginPage from "../screens/public/LoginPage";
 import MainLayout from "../shared/layouts/MainLayout";
 import CreateTaskPage from "../screens/secured/CreateTaskPage";
@@ -14,7 +14,8 @@ function AppRoutes() {
       {/* Pages WITH the header */}
       <Route element={<MainLayout />}>
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/" element={<NearbyTasksPage />} />
+        <Route path="/" element={<Navigate to="/tasks-nearby" replace />} />
+        <Route path="/tasks-nearby" element={<NearbyTasksPage />} />
         <Route path="/tasks/:taskId" element={<TaskDetailsPage />} />
         <Route path="/create-task" element={<CreateTaskPage />} />
         {/* <Route path="/my-tasks" element={<MyTasksPage />} /> */}

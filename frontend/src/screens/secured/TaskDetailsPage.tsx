@@ -30,7 +30,7 @@ export default function TaskDetailsPage() {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pb-8 pt-4 sm:px-6">
-      <Link to="/" className="mb-3 inline-block text-sm font-semibold text-violet-700 hover:underline">
+      <Link to="/tasks-nearby" className="mb-3 inline-block text-sm font-semibold text-violet-700 hover:underline">
         ← Back to Tasks
       </Link>
 
