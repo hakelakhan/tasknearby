@@ -1,28 +1,12 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
-
-export const TASK_TYPES = ["Shopping", "Delivery", "Assistance"] as const;
-export type TaskType = (typeof TASK_TYPES)[number];
-
-export interface TaskLocation {
-  label: string;
-  lat: number;
-  lng: number;
-}
-
-export interface CreateTaskPayload {
-  type: TaskType;
-  title: string;
-  description: string;
-  reward: number;
-  pickup: TaskLocation;
-  drop: TaskLocation;
-}
+import PlaceSearchInput from "../../../shared/map/PlaceSearchInput";
+import { TASK_TYPES, type CreateTaskPayload, type TaskLocation, type TaskType } from "../types";
 
 interface CreateTaskFormProps {
   pickup: TaskLocation | null;
   drop: TaskLocation | null;
-  onPickupClick: () => void;
-  onDropClick: () => void;
+  onPickupChange: (location: TaskLocation | null) => void;
+  onDropChange: (location: TaskLocation | null) => void;
   onSubmit: (data: CreateTaskPayload) => void;
   isSubmitting?: boolean;
 }
@@ -46,32 +30,33 @@ function FieldError({ message }: { message?: string }) {
   return <p className="mt-1 text-xs text-red-500">{message}</p>;
 }
 
-interface LocationRowProps {
+interface LocationFieldProps {
+  id: string;
   label: string;
-  value?: string;
-  iconClass: string;
+  value: TaskLocation | null;
   error?: string;
-  onClick: () => void;
+  onChange: (location: TaskLocation | null) => void;
 }
 
-function LocationRow({ label, value, iconClass, error, onClick }: LocationRowProps) {
+function LocationField({ id, label, value, error, onChange }: LocationFieldProps) {
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-semibold text-slate-800">{label}</label>
-      <button
-        type="button"
-        onClick={onClick}
-        className={`flex w-full items-center gap-3 rounded-xl border bg-white px-3 py-3 text-left hover:border-violet-300 ${
-          error ? "border-red-400" : "border-slate-200"
-        }`}
-      >
-        <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${iconClass}`}>📍</span>
-        <span className={`flex-1 truncate text-sm ${value ? "text-slate-800" : "text-slate-400"}`}>
-          {value || "Select location"}
-        </span>
-        <span className="text-violet-600">›</span>
-      </button>
-      <FieldError message={error} />
+      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-slate-800">
+        {label} <span className="text-red-500">*</span>
+      </label>
+      <PlaceSearchInput
+        id={id}
+        value={value}
+        onChange={onChange}
+        placeholder="Search for a place or address"
+        className={`${inputBase} px-4 py-3 ${error ? inputErr : inputOk}`}
+      />
+      {value && (
+        <p className="mt-1 text-xs text-slate-400">
+          {value.lat.toFixed(5)}, {value.lng.toFixed(5)}
+        </p>
+      )}
+      <FieldError message={value ? undefined : error} />
     </div>
   );
 }
@@ -79,8 +64,8 @@ function LocationRow({ label, value, iconClass, error, onClick }: LocationRowPro
 function CreateTaskForm({
   pickup,
   drop,
-  onPickupClick,
-  onDropClick,
+  onPickupChange,
+  onDropChange,
   onSubmit,
   isSubmitting = false,
 }: CreateTaskFormProps) {
@@ -186,21 +171,21 @@ function CreateTaskForm({
       </div>
 
       {/* Pickup */}
-      <LocationRow
+      <LocationField
+        id="pickup"
         label="Pickup Location"
-        value={pickup?.label}
-        iconClass="bg-sky-100 text-sky-600"
+        value={pickup}
         error={errors.pickup}
-        onClick={onPickupClick}
+        onChange={onPickupChange}
       />
 
       {/* Drop */}
-      <LocationRow
+      <LocationField
+        id="drop"
         label="Drop Location"
-        value={drop?.label}
-        iconClass="bg-red-100 text-red-500"
+        value={drop}
         error={errors.drop}
-        onClick={onDropClick}
+        onChange={onDropChange}
       />
 
       {/* Reward */}

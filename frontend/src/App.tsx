@@ -1,10 +1,13 @@
 import { BrowserRouter } from 'react-router';
 import  AppRoutes from './routes/AppRoutes';
+import MapProvider from './shared/map/MapProvider';
 
 function App() {
   return (
     <BrowserRouter>
-      <AppRoutes></AppRoutes>
+      <MapProvider>
+        <AppRoutes></AppRoutes>
+      </MapProvider>
     </BrowserRouter>
   );
 }
