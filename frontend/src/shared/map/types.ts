@@ -14,6 +14,8 @@ export interface MapMarker {
   color?: string;
   glyph?: string;
   onClick?: () => void;
+  /** Providing this makes the marker draggable. */
+  onDragEnd?: (position: LatLng) => void;
 }
 
 export interface RouteInfo {

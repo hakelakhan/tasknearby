@@ -38,7 +38,12 @@ function RouteLine({ origin, destination, onResult }: RouteLineProps) {
           polylineOptions: { strokeColor: "#2563eb", strokeWeight: 5 },
         });
         lines.forEach((line) => line.setMap(map));
-        if (route.viewport) map.fitBounds(route.viewport, 64);
+        // Only zoom out if part of the route is off screen.
+        const area = route.viewport;
+        const view = map.getBounds();
+        if (area && !(view?.contains(area.getNorthEast()) && view.contains(area.getSouthWest()))) {
+          map.fitBounds(area, 64);
+        }
         onResult?.({
           distanceMeters: route.distanceMeters ?? 0,
           durationMillis: route.durationMillis ?? 0,

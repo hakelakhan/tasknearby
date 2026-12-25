@@ -21,6 +21,17 @@ function LoadedSearch({ id, value, onChange, placeholder, className }: PlaceSear
   const session = useRef<google.maps.places.AutocompleteSessionToken | null>(null);
   const latestPick = useRef(0);
 
+  // A location set from outside (e.g. a map click) replaces any half-typed text.
+  const [shownValue, setShownValue] = useState(value);
+  if (value !== shownValue) {
+    setShownValue(value);
+    if (value) {
+      setQuery(null);
+      setSuggestions([]);
+      setMessage("");
+    }
+  }
+
   useEffect(() => {
     const input = query?.trim() ?? "";
     if (!places || input.length < 3) return;

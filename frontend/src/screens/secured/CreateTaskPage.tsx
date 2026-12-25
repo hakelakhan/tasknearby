@@ -23,7 +23,12 @@ export default function CreateTaskPage() {
           onDropChange={setDrop}
           onSubmit={handleSubmit}
         />
-        <TaskMap pickup={pickup} drop={drop} />
+        <TaskMap
+          pickup={pickup}
+          drop={drop}
+          onPickupChange={setPickup}
+          onDropChange={setDrop}
+        />
       </section>
     </main>
   );

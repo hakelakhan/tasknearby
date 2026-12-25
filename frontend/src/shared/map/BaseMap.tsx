@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import {
   AdvancedMarker,
   APILoadingStatus,
@@ -15,19 +15,29 @@ interface BaseMapProps {
   /** The camera moves to show these points whenever they change. */
   fitTo?: LatLng[];
   onClick?: (position: LatLng) => void;
+  /** CSS cursor over the map, e.g. "crosshair" while picking a point. */
+  cursor?: string;
   /** Extra layers, e.g. <RouteLine />. */
   children?: ReactNode;
 }
 
 function FitTo({ points }: { points: LatLng[] }) {
   const map = useMap();
+  const hasRun = useRef(false);
   // A string key, so a new array with the same points doesn't reset the camera.
   const key = JSON.stringify(points.map(({ lat, lng }) => [lat, lng]));
 
   useEffect(() => {
     if (!map) return;
     const coords: [number, number][] = JSON.parse(key);
+    const isFirstRun = !hasRun.current;
+    hasRun.current = true;
     if (coords.length === 0) return;
+
+    // Don't move the camera if everything is already visible, so picking or
+    // dragging a pin on the map doesn't make it jump.
+    const view = map.getBounds();
+    if (!isFirstRun && view && coords.every(([lat, lng]) => view.contains({ lat, lng }))) return;
 
     if (coords.length === 1) {
       map.panTo({ lat: coords[0][0], lng: coords[0][1] });
@@ -51,7 +61,7 @@ function Notice({ message }: { message: string }) {
   );
 }
 
-function LoadedMap({ markers = [], fitTo = [], onClick, children }: BaseMapProps) {
+function LoadedMap({ markers = [], fitTo = [], onClick, cursor, children }: BaseMapProps) {
   const status = useApiLoadingStatus();
 
   if (status === APILoadingStatus.AUTH_FAILURE || status === APILoadingStatus.FAILED) {
@@ -66,10 +76,22 @@ function LoadedMap({ markers = [], fitTo = [], onClick, children }: BaseMapProps
       gestureHandling="cooperative"
       streetViewControl={false}
       mapTypeControl={false}
-      onClick={(e) => e.detail.latLng && onClick?.(e.detail.latLng)}
+      draggableCursor={cursor}
+      onClick={(e) => {
+        if (!onClick || !e.detail.latLng) return;
+        e.stop(); // stops Google's own popup when a named place is clicked
+        onClick(e.detail.latLng);
+      }}
     >
       {markers.map((m) => (
-        <AdvancedMarker key={m.id} position={m.position} title={m.title} onClick={m.onClick}>
+        <AdvancedMarker
+          key={m.id}
+          position={m.position}
+          title={m.title}
+          onClick={m.onClick}
+          draggable={!!m.onDragEnd}
+          onDragEnd={(e) => e.latLng && m.onDragEnd?.(e.latLng.toJSON())}
+        >
           <Pin
             background={m.color ?? "#5b3df5"}
             borderColor="#ffffff"
