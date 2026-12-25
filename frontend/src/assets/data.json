@@ -1,0 +1,343 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "name": "Rohit Sharma",
+      "email": "rohit@email.com",
+      "rating": 4.8
+    },
+    {
+      "id": "u2",
+      "name": "Priya Deshmukh",
+      "email": "priya@email.com",
+      "rating": 4.6
+    },
+    {
+      "id": "u3",
+      "name": "Amit Patil",
+      "email": "amit@email.com",
+      "rating": 4.2
+    },
+    {
+      "id": "u4",
+      "name": "Sneha Kulkarni",
+      "email": "sneha@email.com",
+      "rating": 4.9
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "Shopping",
+      "title": "Buy groceries & deliver",
+      "description": "Pick up groceries and deliver to City Market.",
+      "reward": 200,
+      "pickup": {
+        "label": "123 Main St, Latur",
+        "lat": 18.4088,
+        "lng": 76.5604
+      },
+      "drop": {
+        "label": "City Market, Latur",
+        "lat": 18.3996,
+        "lng": 76.5662
+      },
+      "status": "open",
+      "createdById": "u2",
+      "acceptedById": null,
+      "assignments": [],
+      "createdAt": "2026-12-25T09:00:00+05:30",
+      "updatedAt": "2026-12-25T09:00:00+05:30",
+      "completedAt": null,
+      "cancelledAt": null,
+      "cancelReason": null
+    },
+    {
+      "id": "t2",
+      "type": "Delivery",
+      "title": "Pick up documents",
+      "description": "Collect an envelope and drop it at the post office.",
+      "reward": 150,
+      "pickup": {
+        "label": "Office, Ausa Road, Latur",
+        "lat": 18.3948,
+        "lng": 76.557
+      },
+      "drop": {
+        "label": "Head Post Office, Latur",
+        "lat": 18.4025,
+        "lng": 76.575
+      },
+      "status": "open",
+      "createdById": "u3",
+      "acceptedById": null,
+      "assignments": [],
+      "createdAt": "2026-12-25T10:15:00+05:30",
+      "updatedAt": "2026-12-25T10:15:00+05:30",
+      "completedAt": null,
+      "cancelledAt": null,
+      "cancelReason": null
+    },
+    {
+      "id": "t3",
+      "type": "Assistance",
+      "title": "Help carry medicines",
+      "description": "Collect medicines and hand them over at the hospital.",
+      "reward": 120,
+      "pickup": {
+        "label": "Medical Store, Ambajogai Road, Latur",
+        "lat": 18.4175,
+        "lng": 76.568
+      },
+      "drop": {
+        "label": "Civil Hospital, Latur",
+        "lat": 18.404,
+        "lng": 76.572
+      },
+      "status": "open",
+      "createdById": "u4",
+      "acceptedById": null,
+      "assignments": [
+        {
+          "volunteerId": "u1",
+          "outcome": "abandoned",
+          "acceptedAt": "2026-12-25T08:40:00+05:30",
+          "startedAt": null,
+          "endedAt": "2026-12-25T08:55:00+05:30",
+          "abandonReason": "Vehicle broke down"
+        }
+      ],
+      "createdAt": "2026-12-25T08:30:00+05:30",
+      "updatedAt": "2026-12-25T08:55:00+05:30",
+      "completedAt": null,
+      "cancelledAt": null,
+      "cancelReason": null
+    },
+    {
+      "id": "t4",
+      "type": "Delivery",
+      "title": "Deliver a parcel",
+      "description": "Small box, handle with care.",
+      "reward": 180,
+      "pickup": {
+        "label": "Central Bus Stand, Latur",
+        "lat": 18.401,
+        "lng": 76.569
+      },
+      "drop": {
+        "label": "Barshi Road, Latur",
+        "lat": 18.413,
+        "lng": 76.542
+      },
+      "status": "accepted",
+      "createdById": "u1",
+      "acceptedById": "u2",
+      "assignments": [
+        {
+          "volunteerId": "u2",
+          "outcome": "active",
+          "acceptedAt": "2026-12-25T11:20:00+05:30",
+          "startedAt": null,
+          "endedAt": null,
+          "abandonReason": null
+        }
+      ],
+      "createdAt": "2026-12-25T11:00:00+05:30",
+      "updatedAt": "2026-12-25T11:20:00+05:30",
+      "completedAt": null,
+      "cancelledAt": null,
+      "cancelReason": null
+    },
+    {
+      "id": "t5",
+      "type": "Shopping",
+      "title": "Buy vegetables",
+      "description": "List will be shared on arrival.",
+      "reward": 100,
+      "pickup": {
+        "label": "City Market, Latur",
+        "lat": 18.3996,
+        "lng": 76.5662
+      },
+      "drop": {
+        "label": "123 Main St, Latur",
+        "lat": 18.4088,
+        "lng": 76.5604
+      },
+      "status": "in_progress",
+      "createdById": "u2",
+      "acceptedById": "u1",
+      "assignments": [
+        {
+          "volunteerId": "u1",
+          "outcome": "active",
+          "acceptedAt": "2026-12-25T12:10:00+05:30",
+          "startedAt": "2026-12-25T12:25:00+05:30",
+          "endedAt": null,
+          "abandonReason": null
+        }
+      ],
+      "createdAt": "2026-12-25T12:00:00+05:30",
+      "updatedAt": "2026-12-25T12:25:00+05:30",
+      "completedAt": null,
+      "cancelledAt": null,
+      "cancelReason": null
+    },
+    {
+      "id": "t6",
+      "type": "Delivery",
+      "title": "Drop lunch box",
+      "description": "Deliver before 1 pm.",
+      "reward": 90,
+      "pickup": {
+        "label": "123 Main St, Latur",
+        "lat": 18.4088,
+        "lng": 76.5604
+      },
+      "drop": {
+        "label": "Office, Ausa Road, Latur",
+        "lat": 18.3948,
+        "lng": 76.557
+      },
+      "status": "completed",
+      "createdById": "u1",
+      "acceptedById": "u4",
+      "assignments": [
+        {
+          "volunteerId": "u3",
+          "outcome": "abandoned",
+          "acceptedAt": "2026-12-24T10:05:00+05:30",
+          "startedAt": "2026-12-24T10:15:00+05:30",
+          "endedAt": "2026-12-24T10:30:00+05:30",
+          "abandonReason": "Personal emergency"
+        },
+        {
+          "volunteerId": "u4",
+          "outcome": "completed",
+          "acceptedAt": "2026-12-24T10:40:00+05:30",
+          "startedAt": "2026-12-24T10:45:00+05:30",
+          "endedAt": "2026-12-24T11:20:00+05:30",
+          "abandonReason": null
+        }
+      ],
+      "createdAt": "2026-12-24T10:00:00+05:30",
+      "updatedAt": "2026-12-24T11:20:00+05:30",
+      "completedAt": "2026-12-24T11:20:00+05:30",
+      "cancelledAt": null,
+      "cancelReason": null
+    },
+    {
+      "id": "t7",
+      "type": "Shopping",
+      "title": "Buy stationery",
+      "description": "Two notebooks and pens.",
+      "reward": 80,
+      "pickup": {
+        "label": "City Market, Latur",
+        "lat": 18.3996,
+        "lng": 76.5662
+      },
+      "drop": {
+        "label": "Barshi Road, Latur",
+        "lat": 18.413,
+        "lng": 76.542
+      },
+      "status": "completed",
+      "createdById": "u3",
+      "acceptedById": "u1",
+      "assignments": [
+        {
+          "volunteerId": "u1",
+          "outcome": "completed",
+          "acceptedAt": "2026-12-24T14:05:00+05:30",
+          "startedAt": "2026-12-24T14:15:00+05:30",
+          "endedAt": "2026-12-24T14:50:00+05:30",
+          "abandonReason": null
+        }
+      ],
+      "createdAt": "2026-12-24T14:00:00+05:30",
+      "updatedAt": "2026-12-24T14:50:00+05:30",
+      "completedAt": "2026-12-24T14:50:00+05:30",
+      "cancelledAt": null,
+      "cancelReason": null
+    },
+    {
+      "id": "t8",
+      "type": "Assistance",
+      "title": "Stand in a queue",
+      "description": "Token collection at the post office.",
+      "reward": 250,
+      "pickup": {
+        "label": "Head Post Office, Latur",
+        "lat": 18.4025,
+        "lng": 76.575
+      },
+      "drop": {
+        "label": "Head Post Office, Latur",
+        "lat": 18.4025,
+        "lng": 76.575
+      },
+      "status": "cancelled",
+      "createdById": "u1",
+      "acceptedById": null,
+      "assignments": [],
+      "createdAt": "2026-12-24T15:00:00+05:30",
+      "updatedAt": "2026-12-24T15:30:00+05:30",
+      "completedAt": null,
+      "cancelledAt": "2026-12-24T15:30:00+05:30",
+      "cancelReason": "No longer needed"
+    },
+    {
+      "id": "t9",
+      "type": "Assistance",
+      "title": "Help an elderly person",
+      "description": "Accompany from home to the hospital.",
+      "reward": 300,
+      "pickup": {
+        "label": "Barshi Road, Latur",
+        "lat": 18.413,
+        "lng": 76.542
+      },
+      "drop": {
+        "label": "Civil Hospital, Latur",
+        "lat": 18.404,
+        "lng": 76.572
+      },
+      "status": "open",
+      "createdById": "u1",
+      "acceptedById": null,
+      "assignments": [],
+      "createdAt": "2026-12-25T13:00:00+05:30",
+      "updatedAt": "2026-12-25T13:00:00+05:30",
+      "completedAt": null,
+      "cancelledAt": null,
+      "cancelReason": null
+    },
+    {
+      "id": "t10",
+      "type": "Delivery",
+      "title": "Deliver a laptop charger",
+      "description": "Outside the default 5 km radius.",
+      "reward": 220,
+      "pickup": {
+        "label": "Shivajinagar, Pune",
+        "lat": 18.5308,
+        "lng": 73.8475
+      },
+      "drop": {
+        "label": "Deccan Gymkhana, Pune",
+        "lat": 18.5158,
+        "lng": 73.8418
+      },
+      "status": "open",
+      "createdById": "u4",
+      "acceptedById": null,
+      "assignments": [],
+      "createdAt": "2026-12-25T09:30:00+05:30",
+      "updatedAt": "2026-12-25T09:30:00+05:30",
+      "completedAt": null,
+      "cancelledAt": null,
+      "cancelReason": null
+    }
+  ]
+}
