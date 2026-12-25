@@ -4,25 +4,29 @@
       "id": "u1",
       "name": "Rohit Sharma",
       "email": "rohit@email.com",
-      "rating": 4.8
+      "rating": 4.8,
+      "phone": "+91 98765 43210"
     },
     {
       "id": "u2",
       "name": "Priya Deshmukh",
       "email": "priya@email.com",
-      "rating": 4.6
+      "rating": 4.6,
+      "phone": "+91 90000 00002"
     },
     {
       "id": "u3",
       "name": "Amit Patil",
       "email": "amit@email.com",
-      "rating": 4.2
+      "rating": 4.2,
+      "phone": "+91 90000 00003"
     },
     {
       "id": "u4",
       "name": "Sneha Kulkarni",
       "email": "sneha@email.com",
-      "rating": 4.9
+      "rating": 4.9,
+      "phone": "+91 90000 00004"
     }
   ],
   "tasks": [

@@ -1,8 +1,8 @@
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { Link, useParams } from "react-router";
 import { taskService } from "../../features/tasks/api/taskService";
+import TaskActions from "../../features/tasks/components/TaskActions";
 import TaskMap from "../../features/tasks/components/TaskMap";
-import { CURRENT_USER_ID } from "../../shared/api/httpClient";
 import { useApiQuery } from "../../shared/api/useApiQuery";
 
 export default function TaskDetailsPage() {
@@ -12,22 +12,6 @@ export default function TaskDetailsPage() {
     [taskId],
   );
   const { data: task, error, reload } = useApiQuery(fetchTask);
-  const [isAccepting, setAccepting] = useState(false);
-  const [acceptError, setAcceptError] = useState("");
-
-  const accept = async () => {
-    setAccepting(true);
-    setAcceptError("");
-    try {
-      await taskService.acceptTask(taskId);
-    } catch (e) {
-      setAcceptError(e instanceof Error ? e.message : "Could not accept the task");
-    } finally {
-      setAccepting(false);
-      reload(); // show the latest status either way
-    }
-  };
-
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pb-8 pt-4 sm:px-6">
       <Link to="/tasks-nearby" className="mb-3 inline-block text-sm font-semibold text-violet-700 hover:underline">
@@ -68,20 +52,7 @@ export default function TaskDetailsPage() {
               </div>
             </dl>
 
-            {acceptError && <p className="text-sm text-red-500">{acceptError}</p>}
-            {task.acceptedBy?.id === CURRENT_USER_ID && task.status !== "completed" && (
-              <p className="text-sm font-medium text-green-700">You have accepted this task.</p>
-            )}
-            {task.status === "open" && task.createdBy.id !== CURRENT_USER_ID && (
-              <button
-                type="button"
-                onClick={accept}
-                disabled={isAccepting}
-                className="w-full rounded-xl bg-violet-600 py-3.5 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-60"
-              >
-                {isAccepting ? "Accepting..." : "Accept Task"}
-              </button>
-            )}
+            <TaskActions task={task} onChange={reload} />
           </div>
           <TaskMap pickup={task.pickup} drop={task.drop} />
         </section>

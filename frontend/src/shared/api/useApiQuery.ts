@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type Fetcher<T> = (signal: AbortSignal) => Promise<T>;
 
@@ -17,7 +17,9 @@ export function useApiQuery<T>(fetcher: Fetcher<T>) {
         if (!controller.signal.aborted) setResult({ fetcher, data });
       })
       .catch((error: Error) => {
-        if (!controller.signal.aborted) setResult({ fetcher, error });
+        if (controller.signal.aborted) return;
+        // Keep data already shown if only a refresh failed.
+        setResult((prev) => ({ fetcher, error, data: prev?.fetcher === fetcher ? prev.data : undefined }));
       });
     return () => controller.abort();
   }, [fetcher, attempt]);
@@ -25,10 +27,12 @@ export function useApiQuery<T>(fetcher: Fetcher<T>) {
   // A result belonging to an earlier request doesn't count.
   const current = result?.fetcher === fetcher ? result : undefined;
 
+  const reload = useCallback(() => setAttempt((n) => n + 1), []);
+
   return {
     data: current?.data,
     error: current?.error,
     isLoading: !current,
-    reload: () => setAttempt((n) => n + 1),
+    reload,
   };
 }

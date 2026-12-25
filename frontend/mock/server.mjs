@@ -18,7 +18,7 @@ const check = (ok, status, message) => {
 
 const summary = (id) => {
   const user = users.find((u) => u.id === id);
-  return user ? { id: user.id, name: user.name, rating: user.rating } : null;
+  return user ? { id: user.id, name: user.name, rating: user.rating, phone: user.phone } : null;
 };
 
 // data.json stores user ids; responses include the user's name and rating.
@@ -28,6 +28,54 @@ const present = ({ createdById, acceptedById, assignments, ...task }) => ({
   acceptedBy: acceptedById ? summary(acceptedById) : null,
   assignments: assignments.map(({ volunteerId, ...a }) => ({ volunteer: summary(volunteerId), ...a })),
 });
+
+// Latest reported volunteer position per task.
+const locations = new Map();
+
+const profile = (id) => {
+  const user = users.find((u) => u.id === id);
+  const done = tasks.filter((t) => t.status === "completed" && t.acceptedById === id);
+  return {
+    ...user,
+    stats: {
+      tasksCompleted: done.length,
+      totalEarnings: done.reduce((sum, t) => sum + t.reward, 0),
+    },
+  };
+};
+
+function userRoute(method, userId, body) {
+  if (method === "GET") return [200, profile(userId)];
+  check(method === "PATCH", 404, "Not found");
+  const user = users.find((u) => u.id === userId);
+  const changes = {};
+  for (const key of ["name", "email", "phone"]) {
+    if (body[key] === undefined) continue;
+    check(typeof body[key] === "string" && body[key].trim(), 400, `${key} is required`);
+    changes[key] = body[key].trim();
+  }
+  check(!changes.email || /^\S+@\S+\.\S+$/.test(changes.email), 400, "Enter a valid email");
+  check(!changes.phone || /^\+?[\d ]{10,16}$/.test(changes.phone), 400, "Enter a valid phone number");
+  Object.assign(user, changes);
+  return [200, profile(userId)];
+}
+
+function locationRoute(method, task, userId, body) {
+  check([task.createdById, task.acceptedById].includes(userId), 403, "Not your task");
+  if (method === "PUT") {
+    check(task.acceptedById === userId, 403, "Only the volunteer can share a location");
+    check(["accepted", "in_progress"].includes(task.status), 409, "Task is not being tracked");
+    check(Number.isFinite(body.lat) && Number.isFinite(body.lng), 400, "lat and lng are required");
+    locations.set(task.id, {
+      volunteerId: userId, lat: body.lat, lng: body.lng, updatedAt: new Date().toISOString(),
+    });
+  } else {
+    check(method === "GET", 404, "Not found");
+  }
+  const found = locations.get(task.id);
+  // Never show the position left behind by an earlier volunteer.
+  return [200, found && found.volunteerId === task.acceptedById ? found : null];
+}
 
 const distanceKm = (a, b) => {
   const rad = (deg) => (deg * Math.PI) / 180;
@@ -106,11 +154,13 @@ function route(method, url, userId, body) {
   check(summary(userId), 401, "Unknown or missing X-User-Id");
   const now = new Date().toISOString();
 
+  if (resource === "users" && id === "me" && !sub) return userRoute(method, userId, body);
+
   if (resource === "users" && sub === "tasks" && method === "GET") {
     check(id === userId, 403, "You can only list your own tasks");
     const filters = {
       created: (t) => t.createdById === id,
-      accepted: (t) => t.assignments.some((a) => a.volunteerId === id && ["active", "completed"].includes(a.outcome)),
+      accepted: (t) => t.assignments.some((a) => a.volunteerId === id && ["active", "completed", "cancelled"].includes(a.outcome)),
       abandoned: (t) => t.assignments.some((a) => a.volunteerId === id && a.outcome === "abandoned"),
     };
     const filter = query.get("filter");
@@ -150,6 +200,8 @@ function route(method, url, userId, body) {
   const task = tasks.find((t) => t.id === id);
   check(task, 404, "Task not found");
 
+  if (sub === "location") return locationRoute(method, task, userId, body);
+
   if (!sub && method === "GET") return [200, present(task)];
 
   if (!sub && method === "PATCH") {
@@ -172,7 +224,7 @@ function route(method, url, userId, body) {
 
 createServer(async (req, res) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, PATCH, OPTIONS");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-User-Id");
   if (req.method === "OPTIONS") return res.writeHead(204).end();
 

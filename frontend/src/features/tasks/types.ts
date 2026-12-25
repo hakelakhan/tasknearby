@@ -22,6 +22,7 @@ export interface UserSummary {
   id: string;
   name: string;
   rating: number;
+  phone?: string;
 }
 
 /** One volunteer's attempt at a task. A task keeps every attempt. */

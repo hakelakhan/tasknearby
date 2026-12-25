@@ -1,8 +1,15 @@
 const BASE_URL: string = import.meta.env.VITE_API_BASE_URL || "http://localhost:4000/api";
 
-// TODO: replace with the logged-in user's token once login is wired up.
-// The mock server reads this header to know who is calling.
-export const CURRENT_USER_ID = "u1";
+// Demo only: the header's user switcher stands in for login.
+// TODO: replace with the logged-in user's token.
+// Stored per browser tab, so two tabs can act as two different users.
+const USER_KEY = "demoUserId";
+export const CURRENT_USER_ID = sessionStorage.getItem(USER_KEY) ?? "u1";
+
+export function switchDemoUser(userId: string) {
+  sessionStorage.setItem(USER_KEY, userId);
+  window.location.reload();
+}
 
 export class ApiError extends Error {
   status: number;
@@ -17,7 +24,7 @@ export class ApiError extends Error {
 type QueryParams = Record<string, string | number | undefined>;
 
 interface RequestOptions {
-  method?: "GET" | "POST" | "PATCH";
+  method?: "GET" | "POST" | "PUT" | "PATCH";
   query?: QueryParams;
   body?: unknown;
   signal?: AbortSignal;
